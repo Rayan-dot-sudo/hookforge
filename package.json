@@ -1,0 +1,46 @@
+{
+  "name": "hookforge",
+  "version": "1.0.0",
+  "description": "Local-first webhook debugger, signature verifier, schema drift detector, replay engine, chaos simulator, and live dashboard with zero runtime dependencies.",
+  "type": "module",
+  "bin": {
+    "hookforge": "./bin/hookforge.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./verify": "./src/verify/index.js",
+    "./diff": "./src/diff/index.js",
+    "./replay": "./src/replay/index.js",
+    "./store": "./src/core/store.js"
+  },
+  "scripts": {
+    "start": "node bin/hookforge.js start",
+    "test": "node --test test/*.test.js",
+    "doctor": "node bin/hookforge.js doctor"
+  },
+  "keywords": [
+    "webhook",
+    "debugger",
+    "hmac",
+    "signature-verification",
+    "stripe",
+    "github",
+    "whatsapp",
+    "shopify",
+    "slack",
+    "twilio",
+    "replay",
+    "chaos-testing",
+    "schema-drift"
+  ],
+  "author": "Muhammad Rayan Zubair <pzryan728@gmail.com> (https://devzk.dev)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rayan-dot-sudo/hookforge.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
