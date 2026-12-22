@@ -84,4 +84,37 @@ export class EventStore {
   count() {
     return this.readAll().length;
   }
+
+  query({ provider, method, pathPrefix, status, search, limit = 50, offset = 0 } = {}) {
+    let items = this.readAll().reverse();
+
+    if (provider) {
+      const target = provider.toLowerCase();
+      items = items.filter((e) => (e.provider ?? '').toLowerCase() === target);
+    }
+    if (method) {
+      const target = method.toUpperCase();
+      items = items.filter((e) => (e.method ?? '').toUpperCase() === target);
+    }
+    if (pathPrefix) {
+      items = items.filter((e) => (e.path ?? '').startsWith(pathPrefix));
+    }
+    if (status) {
+      const target = status.toLowerCase();
+      items = items.filter((e) => (e.status ?? '').toLowerCase() === target);
+    }
+    if (search) {
+      const q = search.toLowerCase();
+      items = items.filter(
+        (e) =>
+          (e.rawBody ?? '').toLowerCase().includes(q) ||
+          (e.path ?? '').toLowerCase().includes(q) ||
+          (e.id ?? '').toLowerCase().includes(q),
+      );
+    }
+
+    const total = items.length;
+    const sliced = items.slice(offset, offset + limit);
+    return { total, offset, limit, items: sliced };
+  }
 }
