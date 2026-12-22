@@ -117,4 +117,28 @@ export class EventStore {
     const sliced = items.slice(offset, offset + limit);
     return { total, offset, limit, items: sliced };
   }
+
+  prune({ maxAgeDays, maxEvents, now = Date.now() } = {}) {
+    const all = this.readAll();
+    const before = all.length;
+    let kept = all;
+
+    if (Number.isFinite(maxAgeDays) && maxAgeDays >= 0) {
+      const cutoff = now - maxAgeDays * 86_400_000;
+      kept = kept.filter((e) => {
+        const ts = Date.parse(e.receivedAt);
+        return Number.isNaN(ts) || ts >= cutoff;
+      });
+    }
+
+    if (Number.isFinite(maxEvents) && maxEvents >= 0 && kept.length > maxEvents) {
+      kept = kept.slice(kept.length - maxEvents);
+    }
+
+    const removed = before - kept.length;
+    if (removed > 0) {
+      this.writeAll(kept);
+    }
+    return { before, after: kept.length, removed };
+  }
 }
